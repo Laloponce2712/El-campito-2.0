@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Campito - Inicio</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="contenedor">
+    <!-- Botón explorar eliminado -->
+  </div>
+
+  <script>
+    // Transición suave con fade-out antes de redirigir
+    setTimeout(function() {
+      // Agregar clase para fade-out
+      document.body.style.transition = "opacity 0.8s ease-out";
+      document.body.style.opacity = "0";
+      
+      // Redirigir después del fade-out
+      setTimeout(function() {
+        window.location.href = "paginas/inicio.html";
+      }, 800);
+    }, 1200); // Inicia el fade-out a los 1.2 segundos
+  </script>
+</body>
+</html>

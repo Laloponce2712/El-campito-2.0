@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    /* evita scroll innecesario */
+}
+
+.contenedor {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url("img/FondoDePantalla.png") no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fallback si no se carga la imagen */
+.contenedor::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #4a7c59 0%, #2d4a3a 100%);
+    z-index: -1;
+}
+
+/* Overlay para transición con el mismo color del fondo */
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #4a7c59 0%, #2d4a3a 100%);
+    opacity: 0;
+    transition: opacity 0.8s ease-out;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Escritorio grande (1200px+) */
+@media (min-width: 1200px) {
+    .contenedor {
+        background-size: cover;
+    }
+}
+
+/* Escritorio estándar (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .contenedor {
+        background-size: cover;
+    }
+}
+
+/* Tablets (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .contenedor {
+        background-size: cover;
+        background-position: center center;
+    }
+}
+
+/* Tablets pequeñas / móviles grandes (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .contenedor {
+        background-size: cover;
+        background-position: center top;
+    }
+}
+
+/* Móviles (hasta 575px) */
+@media (max-width: 575px) {
+    body {
+        font-size: 12px;
+    }
+    
+    .contenedor {
+        background-size: cover;
+        background-position: center center;
+        min-height: 100vh;
+    }
+}
+
+/* Móviles muy pequeños (hasta 320px) */
+@media (max-width: 320px) {
+    .contenedor {
+        background-size: cover;
+        background-position: center center;
+    }
+}

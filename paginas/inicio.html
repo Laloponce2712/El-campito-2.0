@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Campito - Cabañas & Hospedaje Rurales</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header id="header-inicio">
+        <!-- Agregando botones de Log In y Carrito en la esquina superior derecha -->
+        <div class="header-buttons">
+            <a href="login.html" class="btn-login">Log In</a>
+            <button class="btn-cart" onclick="toggleCart()">
+                <span class="cart-icon">🛒</span>
+            </button>
+        </div>
+
+        <img id="Logo-header" src="../img/logo_el_campito.png" alt="Logo El Campito" width="120px">
+        <h1>El Campito</h1>
+        <span>donde cada amanecer es una experiencia y cada noche un descanso verdadero.</span>
+        <nav>
+            <a href="#header-inicio">Inicio</a>
+            <a href="#Habitaciones">Habitaciones</a>
+            <a href="#footer">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Agregando panel del carrito de compras -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <section id="Habitaciones">
+        <h2>Nuestras Habitaciones</h2>
+        <div class="habitaciones-container">
+            <div class="habitacion">
+                <img src="../img/habitacion1.png" alt="Habitación Estándar" loading="lazy">
+                <div class="habitacion-info">
+                    <h3>Habitación Estándar</h3>
+                    <p class="habitacion-descripcion">En nuestra habitacion estandar ofrecemos una cama de dos plazas, acojedora
+                        un living con vista al campo, una cocina a gas con anafe, una mesa moderna de madera de roble claro
+                        con 4 sillas de metal foradas en tela de primera calidad.
+                    </p>
+                    <p class="habitacion-precio">Desde $60,000 <span class="precio-periodo">/ noche</span></p>
+                    <!-- Modificando onclick para agregar al carrito -->
+                    <button class="boton-habitaciones"
+                        onclick="addToCart('Habitación Estándar', 60000)">Alquilar</button>
+                </div>
+            </div>
+            <div class="habitacion">
+                <img src="../img/Habitacion2.png" alt="Habitación Deluxe" loading="lazy">
+                <div class="habitacion-info">
+                    <h3>Habitación Deluxe</h3>
+                    <p class="habitacion-descripcion">En la habitacion Deluxe ofrecemos una cama de dos plazas, con otra habitacion para niños
+                        que ofrece 3 camas de una plaza dos ventanas con vista al campo y al arrollo, una cocina a gas con anafe y una mesa moderna de vidrio,
+                        con revestimiento de robles
+                    </p>
+                    <p class="habitacion-precio">Desde $90,000 <span class="precio-periodo">/ noche</span></p>
+                    <!-- Modificando onclick para agregar al carrito -->
+                    <button class="boton-habitaciones" onclick="addToCart('Habitación Deluxe', 90000)">Alquilar</button>
+                </div>
+            </div>
+            <div class="habitacion">
+                <img src="../img/habitacion3.png" alt="Suite" loading="lazy">
+                <div class="habitacion-info">
+                    <h3>Suite Premium</h3>
+                    <p class="habitacion-descripcion">Máxima exclusividad con jacuzzi privado, minibar y servicio
+                        personalizado. La elección perfecta para ocasiones especiales y una estadía inolvidable.</p>
+                    <p class="habitacion-precio">Desde $120,000 <span class="precio-periodo">/ noche</span></p>
+                    <!-- Modificando onclick para agregar al carrito -->
+                    <button class="boton-habitaciones" onclick="addToCart('Suite Premium', 120000)">Ver
+                        Disponibilidad</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Nosotros</h3>
+                <p>El Campito es un refugio natural donde la tranquilidad y el confort se encuentran. Ofrecemos una
+                    experiencia única en contacto con la naturaleza.</p>
+            </div>
+            <div class="footer-section" id="contacto">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📍 Ruta Provincial 11, Km 95</li>
+                    <li>📞 +54 9 11 6420-9589</li>
+                    <li>✉️ campingelcampito@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 El Campito. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <a href="#header-inicio">
+        <button class="scroll-to-top" id="scrollToTopBtn" title="Volver arriba"></button>
+    </a>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
